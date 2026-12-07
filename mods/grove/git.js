@@ -132,8 +132,9 @@ export async function upsert(repo, cfg, branch, { pr, fork = false } = {}) {
   }
 
   const base = await defaultBranch(repo);
-  await git(repo.main, ["fetch", "origin", base, "--quiet"], repo.on);
-  await git(repo.main, ["fetch", "origin", branch, "--quiet"], repo.on);
+  // One round trip for both. A plain ref fails the whole fetch when the branch
+  // isn't on origin yet, which is the usual case; a glob matching nothing doesn't.
+  await git(repo.main, ["fetch", "origin", `+refs/heads/${base}:refs/remotes/origin/${base}`, `+refs/heads/${branch}*:refs/remotes/origin/${branch}*`, "--quiet"], repo.on);
 
   const attempts = [
     ["worktree", "add", path, branch],
