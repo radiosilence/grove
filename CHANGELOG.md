@@ -7,4 +7,5 @@ First version, from the worktree pickers and popups in radiosilence/dotfiles (`w
 - One native dialog in place of fzf running in hidden terminals: rows show open spaces, uncommitted changes and PR state, and a preview pane shows the selection's commits, changes, PR or issue.
 - Worktree removal and a clean-up of finished worktrees in the dialog, covering what `wtclean` did for the interactive case: clean worktrees only, never one with an open space.
 - Fork PRs check out to `pr/<n>`, and a PR worktree never falls back to the default branch (radiosilence/dotfiles#117).
+- The dialog closes after creating a worktree: it keeps its overlay id from the start, since `props()` can be empty once the create has awaited git and the new space.
 - Config in `grove.json` for the worktree path, workspace roots, the issue command and the `@me` filter, instead of constants in shell functions.

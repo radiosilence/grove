@@ -42,6 +42,7 @@ function remember(mode) {
 export default class Grove extends View {
   init(_props, cx) {
     const p = props() ?? {};
+    this.overlay = p.overlay;
     if (p.step) {
       this.headless = true;
       cx.spawn(async () => {
@@ -102,8 +103,7 @@ export default class Grove extends View {
   }
 
   close() {
-    const id = props()?.overlay;
-    if (id) closeOverlay(id);
+    if (this.overlay) closeOverlay(this.overlay);
   }
 
   // ── Data ─────────────────────────────────────────────────────────────
